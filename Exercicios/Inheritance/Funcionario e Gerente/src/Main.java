@@ -15,7 +15,7 @@ public class Main {
         Funcionario funcionario3 = new Funcionario("Gaveta", 3463536, 435634);
 
         System.out.print("Digite seu nome: ");
-        funcionario.nome = scanner.next();
+        funcionario.nome = scanner.nextLine();
 
         System.out.print("Digite seu CPF: ");
         funcionario.CPF = scanner.nextInt();
