@@ -5,40 +5,44 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
         String nome;
-        long CPF;
+        long cpf;
         int salario;
+        int senhaDigitada;
 
-        Gerente funcionario = new Gerente();
 
-        Funcionario funcionario1 = new Funcionario("Gustavo", 12345678, 1234567);
-        Funcionario funcionario2 = new Funcionario("Porta", 87654321, 98837);
-        Funcionario funcionario3 = new Funcionario("Gaveta", 3463536, 435634);
+
+        Funcionario[] funcionarios = {
+                new Funcionario("Gustavo", 12345678L, 1234567),
+                new Funcionario("Porta", 87654321L, 98837),
+                new Funcionario("Gaveta", 3463536L, 435634)
+        };
 
         System.out.print("Digite seu nome: ");
-        funcionario.nome = scanner.nextLine();
+        nome = scanner.nextLine();
 
         System.out.print("Digite seu CPF: ");
-        funcionario.CPF = scanner.nextInt();
+        cpf = scanner.nextInt();
 
         System.out.print("Digite seu salario: ");
-        funcionario.salario = scanner.nextInt();
+        salario = scanner.nextInt();
 
-        do {
+        System.out.print("Digite a senha para acessar o banco de dados dos funcionarios: ");
+        senhaDigitada = scanner.nextInt();
 
-            System.out.print("Digite a senha para acessar o banco de dados dos funcionarios: ");
-            funcionario.senhaDigitada = scanner.nextInt();
+        Gerente gerente = new Gerente(nome, cpf, salario, senhaDigitada);
 
-            if (!funcionario.senhaCorreta()){
-                System.out.println("Senha errada, tente novamente");
-            }
-        }while(!funcionario.senhaCorreta());
+        while (!gerente.senhaCorreta()) {
+            System.out.print("Senha errada, tente novamente: ");
+            gerente.senhaDigitada = scanner.nextInt();
+        }
+
 
         System.out.println("Banco de Dados acessado!!\n");
 
-        funcionario.informacoes();
-        funcionario1.informacoes();
-        funcionario2.informacoes();
-        funcionario3.informacoes();
+        gerente.informacoes();
+        for (Funcionario funcionario : funcionarios) {
+            funcionario.informacoes();
+        }
 
         scanner.close();
     }

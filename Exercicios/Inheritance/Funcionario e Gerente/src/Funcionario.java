@@ -10,9 +10,6 @@ public class Funcionario {
         this.salario = salario;
     }
 
-    public Funcionario() {
-    }
-
     void informacoes(){
         System.out.println("Trabalhador: " + nome);
         System.out.println("CPF: " + CPF);
